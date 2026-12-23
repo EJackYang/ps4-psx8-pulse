@@ -55,23 +55,57 @@
             text-align: left;
         }
 
-        .header-section::before {
-            color: #a294ff;
-            content: "●  PS4 / 主机选择器";
-            display: block;
-            font-size: 13px;
-            letter-spacing: 0.12em;
+        .header-topline {
+            -webkit-align-items: flex-start;
+            align-items: flex-start;
+            display: flex;
+            justify-content: space-between;
             margin-bottom: 15px;
         }
 
-        .header-section::after {
+        .header-kicker {
+            color: #a294ff;
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            white-space: nowrap;
+        }
+
+        .build-metadata {
             color: #828282;
-            content: "系统 / 就绪   //   离线模式";
-            font-size: 12px;
-            letter-spacing: 0.08em;
-            position: absolute;
-            right: 28px;
-            top: 20px;
+            flex: 0 1 54%;
+            font-size: 10px;
+            line-height: 1.5;
+            min-width: 0;
+            text-align: right;
+        }
+
+        .build-metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 6px;
+            justify-content: flex-end;
+        }
+
+        .build-metadata-value {
+            color: #b5b5b5;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 640px) {
+            .header-topline {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .build-metadata {
+                flex-basis: auto;
+                text-align: left;
+                width: 100%;
+            }
+
+            .build-metadata-row {
+                justify-content: flex-start;
+            }
         }
 
         .main-title {
@@ -444,6 +478,20 @@
 <body>
     <div class="container">
         <div class="header-section">
+            <div class="header-topline">
+                <div class="header-kicker">●  PS4 / 主机选择器</div>
+                <div class="build-metadata" aria-label="构建信息">
+                    <div class="build-metadata-row">
+                        <span>源码 SHA-1：</span><code class="build-metadata-value">__BUILD_SHA1__</code>
+                    </div>
+                    <div class="build-metadata-row">
+                        <span>版本：</span><code class="build-metadata-value">__BUILD_VERSION__</code>
+                    </div>
+                    <div class="build-metadata-row">
+                        <span>构建时间 (UTC)：</span><code class="build-metadata-value">__BUILD_TIME_UTC__</code>
+                    </div>
+                </div>
+            </div>
             <h1 class="main-title">PlayStation Pulse 主机选择器</h1>
             <p class="subtitle">精选离线 PS4 主机，支持 GoldHEN</p>
             <p class="description">选择 PlayStation 4 固件版本，开始使用对应主机</p>
