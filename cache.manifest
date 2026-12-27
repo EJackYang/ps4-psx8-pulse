@@ -2,6 +2,7 @@ CACHE MANIFEST
 # VERSION 3.1
 
 CACHE:
+light-theme.css
 index.html
 505/version-selector.html
 672/version-selector.html

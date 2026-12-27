@@ -2,6 +2,7 @@ CACHE MANIFEST
 # VERSION 2.7
 
 CACHE:
+../light-theme.css
 index.html
 includes/style.css
 includes/script.js

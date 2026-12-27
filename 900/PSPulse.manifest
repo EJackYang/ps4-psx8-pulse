@@ -2,6 +2,7 @@ CACHE MANIFEST
 # VERSION 2.7
 
 CACHE: 
+../light-theme.css
 alert.js
 config.js
 ../payloads/goldhen.bin

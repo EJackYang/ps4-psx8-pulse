@@ -2,6 +2,7 @@ CACHE MANIFEST
 # VERSION 2.6
 
 CACHE:
+../light-theme.css
 index.html
 alert.mjs
 config.mjs

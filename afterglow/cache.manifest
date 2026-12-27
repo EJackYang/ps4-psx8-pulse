@@ -1,5 +1,6 @@
 CACHE MANIFEST
 # VERSION 2.3
+../light-theme.css
 
 index.html
 jb.html?log=1&afterglow=run&mode=goldhen
