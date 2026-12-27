@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" manifest="cache.manifest">
+<html lang="zh-CN" manifest="cache.manifest">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlayStation Pulse Host Selector</title>
+    <title>PlayStation Pulse 主机选择器</title>
     <style>
         * {
             box-sizing: border-box;
@@ -55,23 +55,57 @@
             text-align: left;
         }
 
-        .header-section::before {
-            color: #a294ff;
-            content: "●  PS4 / HOST SELECTOR";
-            display: block;
-            font-size: 13px;
-            letter-spacing: 0.12em;
+        .header-topline {
+            -webkit-align-items: flex-start;
+            align-items: flex-start;
+            display: flex;
+            justify-content: space-between;
             margin-bottom: 15px;
         }
 
-        .header-section::after {
+        .header-kicker {
+            color: #a294ff;
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            white-space: nowrap;
+        }
+
+        .build-metadata {
             color: #828282;
-            content: "SYS / READY   //   OFFLINE MODE";
-            font-size: 12px;
-            letter-spacing: 0.08em;
-            position: absolute;
-            right: 28px;
-            top: 20px;
+            flex: 0 1 54%;
+            font-size: 10px;
+            line-height: 1.5;
+            min-width: 0;
+            text-align: right;
+        }
+
+        .build-metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 6px;
+            justify-content: flex-end;
+        }
+
+        .build-metadata-value {
+            color: #b5b5b5;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 640px) {
+            .header-topline {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .build-metadata {
+                flex-basis: auto;
+                text-align: left;
+                width: 100%;
+            }
+
+            .build-metadata-row {
+                justify-content: flex-start;
+            }
         }
 
         .main-title {
@@ -122,7 +156,7 @@
 
         .section-title::before {
             color: #828282;
-            content: "$ select --firmware";
+            content: "$ 选择 --固件版本";
             float: right;
             font-size: 12px;
             letter-spacing: 0.04em;
@@ -357,100 +391,36 @@
             animation: pulsePrismBg 4s linear infinite, pulseBadgeGlow 5s linear infinite;
         }
 
-        .nodeplay-banner {
-            -webkit-align-items: center;
-            align-items: center;
-            background: #080c0a;
-            border: 1px solid #454545;
-            color: #f5f5f5;
-            display: flex;
-            margin-top: 12px;
-            min-height: 70px;
-            padding: 14px 20px;
-            text-decoration: none;
-            transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-            width: 100%;
-        }
-
-        .nodeplay-banner::before,
-        .nodeplay-banner .glow-orb {
-            display: none;
-        }
-
-        .nodeplay-banner .banner-title,
-        .nodeplay-banner .banner-slogan {
-            color: #b5b5b5;
-            flex: 1 1 0;
-            font-size: 12px;
-            font-weight: 400;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .nodeplay-banner .banner-title::before {
-            color: #a294ff;
-            content: "// ";
-        }
-
-        .nodeplay-banner .banner-brand {
-            color: #f5f5f5;
-            flex: 0 0 auto;
-            font-size: 21px;
-            letter-spacing: 0.08em;
-            margin: 0 20px;
-        }
-
-        .nodeplay-banner .banner-slogan {
-            text-align: right;
-        }
-
-        .credits {
-            border-top: 1px solid #454545;
-            color: #b5b5b5;
-            flex: 0 0 auto;
-            font-size: 12px;
-            margin: 0 auto;
-            max-width: 1120px;
-            padding: 8px 20px 10px;
-            text-align: center;
-            width: calc(100% - 64px);
-        }
-
-        .credits-line {
-            display: inline;
-        }
-
-        .credits-line + .credits-line::before {
-            color: #6f63a8;
-            content: "  //  ";
-        }
-
-        .credit-label {
-            color: #b5b5b5;
-        }
-
-        .credits a {
-            color: #f5f5f5;
-            text-decoration: none;
-        }
-
-        .credits a:hover,
-        .credits a:focus {
-            color: #a294ff;
-        }
     </style>
 </head>
 
 <body>
     <div class="container">
         <div class="header-section">
-            <h1 class="main-title">PlayStation Pulse Host Selector</h1>
-            <p class="subtitle">Best Offline PS4 Hosts with actual GoldHEN</p>
-            <p class="description">Select your PlayStation 4 firmware version to get started with the your host</p>
+            <div class="header-topline">
+                <div class="header-kicker">●  PS4 / 主机选择器</div>
+                <div class="build-metadata" aria-label="构建信息">
+                    <div class="build-metadata-row">
+                        <span>源码 SHA-1：</span><code class="build-metadata-value">__BUILD_SHA1__</code>
+                    </div>
+                    <div class="build-metadata-row">
+                        <span>版本：</span><code class="build-metadata-value">__BUILD_VERSION__</code>
+                    </div>
+                    <div class="build-metadata-row">
+                        <span>构建时间 (UTC)：</span><code class="build-metadata-value">__BUILD_TIME_UTC__</code>
+                    </div>
+                    <div class="build-metadata-row">
+                        <span>设备 SN：</span><code class="build-metadata-value" id="device-sn">读取中...</code>
+                    </div>
+                </div>
+            </div>
+            <h1 class="main-title">PlayStation Pulse 主机选择器</h1>
+            <p class="subtitle">精选离线 PS4 主机，支持 GoldHEN</p>
+            <p class="description">选择 PlayStation 4 固件版本，开始使用对应主机</p>
         </div>
 
         <div class="version-selection">
-            <div class="section-title">Choose Your Firmware Version</div>
+            <div class="section-title">选择固件版本</div>
             <div class="fw-selector-list">
                 <a class="fw-option fw-2-option" href="fatjasun/cache.html" data-fw-min="1405" data-fw-max="1405">
                     <div class="fw-option-info">
@@ -462,111 +432,100 @@
 
                 <a class="fw-option fw-2-option" href="afunix/cache.html" data-fw-min="1404" data-fw-max="1404">
                     <div class="fw-option-info">
-                        <div class="fw-option-title">FW 14.04<span class="rec-badge">NEW</span></div>
-                        <div class="fw-option-desc">Blockpool chained with AF_UNIX</div>
+                        <div class="fw-option-title">FW 14.04<span class="rec-badge">推荐</span></div>
+                        <div class="fw-option-desc">AFUNIX 搭配 Blockpool HEN</div>
                     </div>
-                    <div class="fw-option-version">Offline AFUNIX</div>
+                    <div class="fw-option-version">AFUNIX 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="wobkot/cache.html" data-fw-min="900" data-fw-max="1402">
                     <div class="fw-option-info">
-                        <div class="fw-option-title">FW 9.00 - 14.02<span class="rec-badge">NEW</span></div>
-                        <div class="fw-option-desc">Wobkot chained with AfterGlow</div>
+                        <div class="fw-option-title">FW 9.00 - 14.02<span class="rec-badge">推荐</span></div>
+                        <div class="fw-option-desc">Wobkot 搭配 AfterGlow</div>
                     </div>
-                    <div class="fw-option-version">Offline Wobkot</div>
+                    <div class="fw-option-version">Wobkot 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="afterglow/cache.html" data-fw-min="1200" data-fw-max="1402">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 12.00 - 14.02</div>
-                        <div class="fw-option-desc">Slopkit chained with AfterGlow</div>
+                        <div class="fw-option-desc">Slopkit 搭配 AfterGlow</div>
                     </div>
-                    <div class="fw-option-version">Offline Slopkit</div>
+                    <div class="fw-option-version">Slopkit 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="relapse/cache.html" data-fw-min="1302" data-fw-max="1352">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 13.02 – 13.52</div>
-                        <div class="fw-option-desc">Slopkit chained with Relapse</div>
+                        <div class="fw-option-desc">Slopkit 搭配 Relapse</div>
                     </div>
-                    <div class="fw-option-version">Offline Slopkit</div>
+                    <div class="fw-option-version">Slopkit 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="slopkit/cache.html" data-fw-min="1150" data-fw-max="1300">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 11.50 – 13.00</div>
-                        <div class="fw-option-desc">Slopkit chained with Lapse and Poops</div>
+                        <div class="fw-option-desc">Slopkit 搭配 Lapse 和 Poops</div>
                     </div>
-                    <div class="fw-option-version">Offline Slopkit</div>
+                    <div class="fw-option-version">Slopkit 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="css/version-selector.html" data-fw-min="600" data-fw-max="1102">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 6.00 – 11.02</div>
-                        <div class="fw-option-desc">CSSFontFace UAF exploit with Lapse and Poops</div>
+                        <div class="fw-option-desc">CSSFontFace UAF 漏洞，搭配 Lapse 和 Poops</div>
                     </div>
-                    <div class="fw-option-version">Offline CSSFontFace</div>
+                    <div class="fw-option-version">CSSFontFace 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="900/version-selector.html" data-fw-min="900" data-fw-max="960">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 9.00 – 9.60</div>
-                        <div class="fw-option-desc">PSFree chained with Lapse for FW 9.xx</div>
+                        <div class="fw-option-desc">PSFree 搭配 Lapse，适用于 FW 9.xx</div>
                     </div>
-                    <div class="fw-option-version">Offline PSFree</div>
+                    <div class="fw-option-version">PSFree 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="700/version-selector.html" data-fw-min="700" data-fw-max="852">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 7.00 – 8.52</div>
-                        <div class="fw-option-desc">PSFree chained with Lapse for FW 7.xx and 8.xx</div>
+                        <div class="fw-option-desc">PSFree 搭配 Lapse，适用于 FW 7.xx 和 8.xx</div>
                     </div>
-                    <div class="fw-option-version">Offline PSFree</div>
+                    <div class="fw-option-version">PSFree 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="672/version-selector.html" data-fw-min="672" data-fw-max="672">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 6.72</div>
-                        <div class="fw-option-desc">PSFree & IPV6 UAF</div>
+                        <div class="fw-option-desc">PSFree 与 IPV6 UAF</div>
                     </div>
-                    <div class="fw-option-version">Offline PSFree</div>
+                    <div class="fw-option-version">PSFree 离线版</div>
                 </a>
 
                 <a class="fw-option fw-2-option" href="505/version-selector.html" data-fw-min="505" data-fw-max="505">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 5.05</div>
-                        <div class="fw-option-desc">Specter & BPF Double Free</div>
+                        <div class="fw-option-desc">Specter 与 BPF Double Free</div>
                     </div>
-                    <div class="fw-option-version">Offline Specter</div>
+                    <div class="fw-option-version">Specter 离线版</div>
                 </a>
             </div>
         </div>
 
-        <!-- NodePlay Banner -->
-        <div class="nodeplay-banner">
-            <div class="glow-orb orb-1"></div>
-            <div class="glow-orb orb-2"></div>
-            <div class="banner-title">Premium Game Servers</div>
-            <div class="banner-brand">NodePlay</div>
-            <div class="banner-slogan">Powered to Perfection. Played to Win.</div>
-        </div>
-    </div>
-
-    <div class="credits">
-        <div class="credits-line">
-            <span class="credit-label">Premium Game Servers -</span>
-            <a href="https://nodeplay.net/" class="nodeplay-link">NodePlay</a>
-        </div>
-        <div class="credits-line">
-            <span class="credit-label">Author:</span>
-            <a href="https://t.me/sudoBlackArch" class="telegram-link">BlackArch</a>
-            <span style="margin: 0 1rem;">•</span>
-            <span class="credit-label">Telegram:</span>
-            <a href="https://t.me/PlayStation_Pulse" class="credit-link">PlayStation Pulse</a>
-        </div>
     </div>
 
     <script>
+        (function () {
+            var serial = document.getElementById("device-sn");
+            var request = new XMLHttpRequest();
+            request.open("GET", "/api/device-sn", true);
+            request.onreadystatechange = function () {
+                if (request.readyState !== 4) return;
+                serial.textContent = request.status === 200 ? request.responseText : "不可用";
+            };
+            request.send(null);
+        })();
+
         (function () {
             var ua = navigator.userAgent || "";
             var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
