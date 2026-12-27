@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlayStation Pulse Fatjasun Host</title>
+  <title>PlayStation Pulse Fatjasun 主机</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { background: #050706; }
@@ -42,7 +42,7 @@
     }
     .header-section::before {
       color: #a294ff;
-      content: "●  PS4 / Fatjasun HOST";
+      content: "●  PS4 / Fatjasun 主机";
       display: block;
       font-size: 13px;
       letter-spacing: 0.12em;
@@ -50,7 +50,7 @@
     }
     .header-section::after {
       color: #828282;
-      content: "SYS / READY   //   AUTO JAILBREAK";
+      content: "系统 / 就绪   //   自动越狱";
       font-size: 12px;
       letter-spacing: 0.08em;
       position: absolute;
@@ -124,21 +124,6 @@
 
     #b, #payload-select, #btn-hen, #btn-log, #msg { display: none !important; }
 
-    .credits {
-      border-top: 1px solid #454545;
-      color: #b5b5b5;
-      flex: 0 0 auto;
-      font-size: 13px;
-      margin: 0 auto;
-      padding: 8px 20px 10px;
-      text-align: center;
-      width: calc(100% - 64px);
-      max-width: 1120px;
-    }
-    .credits a { color: #f5f5f5; }
-    .credits a:hover, .credits a:focus { color: #a294ff; }
-    .credits-line { display: inline; }
-    .credits-line + .credits-line::before { color: #6f63a8; content: "  //  "; }
   </style>
   <script>
     if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
@@ -150,33 +135,27 @@
 <body>
   <main class="container">
     <header class="header-section">
-      <h1 class="main-title">PlayStation Pulse Fatjasun Host</h1>
-      <p class="subtitle">Offline FontFace + /dev/dce Auto GoldHEN</p>
+      <h1 class="main-title">PlayStation Pulse Fatjasun 主机</h1>
+      <p class="subtitle">离线 FontFace + /dev/dce 自动加载 GoldHEN</p>
       <p class="version-info">PS4 FW 14.05 • GoldHEN v2.4b19.3</p>
-      <p id="UA">Running on: </p>
+      <p id="UA">运行环境：</p>
     </header>
 
     <section class="status-container">
       <div class="status-head">
-        <span class="status-label">Exploit output</span>
+        <span class="status-label">漏洞利用输出</span>
       </div>
       <div id="log"></div>
     </section>
 
     <section class="control-container">
       <div class="ctrl-top">
-        <span id="hdr-st" class="st">Initializing...</span>
+        <span id="hdr-st" class="st">正在初始化...</span>
       </div>
     </section>
   </main>
 
-  <footer class="credits">
-    <div class="credits-line">Premium Game Servers - <a href="https://nodeplay.net/">NodePlay</a></div>
-    <div class="credits-line">Author: <a href="https://t.me/sudoBlackArch">BlackArch</a> • Telegram: <a href="https://t.me/PlayStation_Pulse">PlayStation Pulse</a></div>
-    <div class="credits-line">Fatjasun: <a href="https://github.com/mansoor0x/exlpo">mansoor0x</a> / <a href="https://discord.gg/tXMZmU5NE2">@Fatapotamis_</a></div>
-  </footer>
-
-  <!-- Hidden compatibility controls retained for the exploit script -->
+  <!-- 为漏洞利用脚本保留的隐藏兼容控件 -->
   <button id="b" type="button" hidden></button>
   <select id="payload-select" disabled hidden><option value="goldhen" selected>GoldHEN</option></select>
   <button id="btn-hen" type="button" disabled hidden>GOLDHEN</button>
@@ -186,7 +165,7 @@
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
 var __lastP=-1;
-function plog(tag, detail){ try{ var m=document.getElementById("msg"); var p=__PMAP[tag]; if(p===undefined) return; if(p===0){ __lastP=0; var f=document.getElementById("fill"); if(f) f.style.width="0%"; if(m && (tag==="X1408S-RETRY" || tag==="X1408S-NOWIN")){ m.textContent="Retry..."; m.style.display="block"; } return; } if(p<=__lastP) return; __lastP=p; var f=document.getElementById("fill"); if(f) f.style.width=p+"%"; if(p>=100 && m){ m.style.display="none"; } }catch(e){} }
+function plog(tag, detail){ try{ var m=document.getElementById("msg"); var p=__PMAP[tag]; if(p===undefined) return; if(p===0){ __lastP=0; var f=document.getElementById("fill"); if(f) f.style.width="0%"; if(m && (tag==="X1408S-RETRY" || tag==="X1408S-NOWIN")){ m.textContent="正在重试..."; m.style.display="block"; } return; } if(p<=__lastP) return; __lastP=p; var f=document.getElementById("fill"); if(f) f.style.width=p+"%"; if(p>=100 && m){ m.style.display="none"; } }catch(e){} }
 function hx(u8,off,n){ var s=""; for(var i=0;i<n&&off+i<u8.length;i++){ var b=u8[off+i]; s+=(b<16?"0":"")+b.toString(16); } return s; }
 var ctx=null, armed=false, pool=[], fam="", fired=0, mode=0, craftT=0n, craftCap=1;
 var srcView=null;
@@ -1955,9 +1934,9 @@ document.getElementById("b").onclick=__go;
     stEl.className = cls || "";
   }
   function classFor(text) {
-    if (/FAIL|ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN/i.test(text)) return "bad";
-    if (/RETRY|WARN|NO WIN/i.test(text)) return "warn";
-    if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
+    if (/FAIL|ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN|失败|错误|异常|不匹配|超时|中止/i.test(text)) return "bad";
+    if (/RETRY|WARN|NO WIN|重试|警告|未获胜/i.test(text)) return "warn";
+    if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND|完成|成功|就绪|通过|找到/i.test(text)) return "ok";
     return "";
   }
   function addLine(text, forceCls) {
@@ -1976,14 +1955,14 @@ document.getElementById("b").onclick=__go;
     if (finished) return;
     finished = true;
     try { sessionStorage.setItem("fj_jb_done", "1"); } catch (e) {}
-    setSt("Jailbroken ✔", "ok");
+    setSt("越狱成功 ✔", "ok");
     document.body.className = "done";
-    addLine("KEX  GoldHEN launched", "ok");
+    addLine("KEX  已启动 GoldHEN", "ok");
   }
   function finishFail(label) {
     if (finished) return;
     finished = true;
-    setSt(label || "Jailbreak failed - refresh and try again", "bad");
+    setSt(label || "越狱失败 - 请刷新页面后重试", "bad");
     document.body.className = "fail";
   }
 
@@ -1998,11 +1977,11 @@ document.getElementById("b").onclick=__go;
       return;
     }
     if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(text)) {
-      finishFail(/RETRY|NOWIN/.test(t) ? "Retrying..." : "Jailbreak failed - refresh and try again");
+      finishFail(/RETRY|NOWIN/.test(t) ? "正在重试..." : "越狱失败 - 请刷新页面后重试");
       return;
     }
     if (/^X1408S-(START|WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN|PSPAWN|PARKS)/.test(t)) {
-      setSt("Jailbreaking... Please wait", "run");
+      setSt("正在越狱，请稍候", "run");
     }
   };
 
@@ -2011,7 +1990,7 @@ document.getElementById("b").onclick=__go;
   } catch (e) { window.__kexAttempt = 1; }
 
   var uaStr = navigator.userAgent || "";
-  if (uaEl) uaEl.textContent = "Running on: " + uaStr;
+  if (uaEl) uaEl.textContent = "运行环境：" + uaStr;
 
   var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(uaStr);
   var fwKey = null, fwnum = null;
@@ -2028,22 +2007,22 @@ document.getElementById("b").onclick=__go;
   try { already = sessionStorage.getItem("fj_jb_done") === "1"; } catch (e) {}
 
   addLine("FATJASUN  //  PS4 14.05  //  GoldHEN v2.4b19.3", "dim");
-  addLine("KEX  app " + (fwKey ? ("PS4 " + fwKey) : uaStr || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
+  addLine("KEX  应用 " + (fwKey ? ("PS4 " + fwKey) : uaStr || "浏览器") + "  //  尝试次数 " + window.__kexAttempt, "dim");
 
   window.addEventListener("error", function (e) {
-    addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
+    addLine("JS-ERR  " + (e && e.message ? e.message : "错误"), "bad");
   });
 
   if (!supported) {
-    setSt("UNSUPPORTED FIRMWARE (PS4 14.05 only)", "bad");
-    addLine("UNSUPPORTED FIRMWARE: " + (fwKey ? ("PS4 " + fwKey) : "Non-PS4 browser") + " (requires PS4 14.05)", "bad");
+    setSt("不支持的固件（仅支持 PS4 14.05）", "bad");
+    addLine("不支持的固件：" + (fwKey ? ("PS4 " + fwKey) : "非 PS4 浏览器") + "（需要 PS4 14.05）", "bad");
   } else if (already) {
-    setSt("Already jailbroken this session.", "ok");
-    addLine("Already jailbroken this session.", "ok");
+    setSt("本次会话已完成越狱。", "ok");
+    addLine("本次会话已完成越狱。", "ok");
   } else {
-    setSt("Starting in 1s...", "run");
+    setSt("将在 1 秒后开始...", "run");
     setTimeout(function () {
-      setSt("Preparing...", "run");
+      setSt("正在准备...", "run");
       if (typeof origGo === "function") origGo();
     }, 1000);
   }
