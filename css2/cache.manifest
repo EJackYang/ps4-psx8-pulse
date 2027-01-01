@@ -1,5 +1,6 @@
 CACHE MANIFEST
 # VERSION 2.4
+../light-theme.css
 
 includes/script.js
 includes/style.css

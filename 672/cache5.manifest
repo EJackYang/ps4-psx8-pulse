@@ -2,6 +2,7 @@ CACHE MANIFEST
 # VERSION 2.4
 
 CACHE: 
+../light-theme.css
 cache5.html
 index5.html
 pl_loader.js

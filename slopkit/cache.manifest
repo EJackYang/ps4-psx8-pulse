@@ -1,5 +1,6 @@
 CACHE MANIFEST
 # VERSION 2.7
+../light-theme.css
 
 index.html
 run_lapse.html
